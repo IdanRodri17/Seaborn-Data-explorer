@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Seaborn Explorer{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/questions">Questions</a>
+        <a href="/data">Get Data</a>
+        <a href="/ai">AI Query</a>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+        {% block content %}
+        <!-- Child templates inject their content here -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Seaborn Web Explorer — Titanic Dataset Analysis</p>
+    </footer>
+
+</body>
+</html>

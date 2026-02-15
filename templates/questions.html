@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Questions — Seaborn Explorer{% endblock %}
+
+{% block content %}
+
+    <h1>Analysis Questions</h1>
+
+    <ul class="questions-list">
+        {% for q in questions %}
+            <li>
+                <a href="/questions/{{ q.id }}" 
+                   class="question-link {% if selected_id == q.id %}selected{% endif %}">
+                    {{ q.title }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+
+    {% if result %}
+        <h2>{{ result.title }}</h2>
+        <p>{{ result.description }}</p>
+        <div class="result-section">{{ result.result_html | safe }}</div>
+        <img src="/static/plots/{{ result.plot_filename }}" alt="plot">
+    {% else %}
+        <p class="empty-state">Select a question above to see the analysis.</p>
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Get Data — Seaborn Explorer{% endblock %}
+
+{% block content %}
+
+    <h1>Get Data</h1>
+
+   
+    <form method="get" action="/data">
+
+
+            <label for="cols">Columns (comma-separated, leave empty for all):</label>
+            <input type="text" id="cols" name="cols" value="{{ cols }}" placeholder="e.g. age,sex,survived">
+
+     
+            <label for="filter_col">Filter Column:</label>
+            <select id="filter_col" name="filter_col">
+                <option value="">-- No filter --</option>
+                {% for col in columns %}
+                    <option value="{{ col }}" {% if filter_col == col %}selected{% endif %}>
+                        {{ col }}
+                    </option>
+                {% endfor %}
+
+
+            
+            </select>
+
+            <label for="op">Operator:</label>
+            <select id="op" name="op">
+                <option value="==" {% if op == "==" %}selected{% endif %}>==</option>
+                <option value="!=" {% if op == "!=" %}selected{% endif %}>!=</option>
+                <option value=">" {% if op == ">" %}selected{% endif %}>></option>
+                <option value="<" {% if op == "<" %}selected{% endif %}><</option>
+                <option value=">=" {% if op == ">=" %}selected{% endif %}>>=</option>
+                <option value="<=" {% if op == "<=" %}selected{% endif %}><=</option>
+                <option value="contains" {% if op == "contains" %}selected{% endif %}>contains</option>
+            </select>
+
+            <label for="value">Value:</label>
+            <input type="text" id="value" name="value" value="{{ value }}" placeholder="Filter value">
+
+            <label for="limit">Limit:</label>
+            <input type="number" id="limit" name="limit" value="{{ limit or 20 }}" min="1" max="500">
+            
+            <button type="submit" class="btn">Search</button>
+    </form>
+
+
+        {% if error_message %}
+            <p class="error">{{ error_message }}</p>
+        {% endif %}
+  
+        {% if table_html %}
+            <div class="results-table">{{ table_html | safe }}</div>
+        {% endif %}
+
+{% endblock %}

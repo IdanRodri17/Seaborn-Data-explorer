@@ -1,0 +1,361 @@
+/* ═══════════════════════════════════════════════════
+   Seaborn Web Explorer — Titanic Dataset
+   Theme: Deep ocean / nautical — inspired by the ship itself
+   ═══════════════════════════════════════════════════ */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+
+/* ── CSS Variables (change these to restyle the whole app) ── */
+:root {
+    --color-bg: #f0f4f8;
+    --color-surface: #ffffff;
+    --color-nav: #1a2634;
+    --color-nav-hover: #2ecc71;
+    --color-primary: #1a2634;
+    --color-accent: #2ecc71;
+    --color-accent-red: #e74c3c;
+    --color-text: #2c3e50;
+    --color-text-light: #7f8c8d;
+    --color-border: #dfe6e9;
+    --color-table-header: #1a2634;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --radius: 10px;
+    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Navigation ── */
+nav {
+    background: var(--color-nav);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav::before {
+    content: "🚢";
+    font-size: 1.4rem;
+    margin-right: 0.25rem;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+}
+
+nav a:hover {
+    color: #ffffff;
+    background: rgba(46, 204, 113, 0.15);
+    transform: translateY(-1px);
+}
+
+/* ── Main Content ── */
+main {
+    max-width: 960px;
+    width: 100%;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+/* ── Typography ── */
+h1 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--color-primary);
+    margin: 2rem 0 0.75rem;
+}
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+/* ── Cards (general purpose container) ── */
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--color-border);
+}
+
+.dataset-info {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* ── Home Page: Column List ── */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+.columns-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+}
+
+.columns-list li {
+    background: var(--color-nav);
+    color: white;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* ── Buttons / Links styled as buttons ── */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background: var(--color-nav);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--color-nav);
+    border-color: var(--color-nav);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn + .btn {
+    margin-left: 1rem;
+}
+
+/* ── Questions Page: Question Links ── */
+.questions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.question-link {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 2px solid var(--color-border);
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+}
+
+.question-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+/* ── Selected question (active state) ── */
+.question-link.selected {
+    background: var(--color-nav);
+    color: white;
+    border-color: var(--color-nav);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Results Section ── */
+.result-section {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    margin-top: 1.5rem;
+    border: 1px solid var(--color-border);
+}
+
+.result-answer {
+    margin: 1rem 0;
+}
+
+.result-answer p {
+    font-size: 1.05rem;
+}
+
+/* ── Tables (from pandas .to_html()) ── */
+.result-table,
+.dataframe {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 0.95rem;
+}
+
+.result-table th,
+.dataframe th {
+    background: var(--color-table-header);
+    color: white;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.result-table td,
+.dataframe td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.result-table tr:nth-child(even),
+.dataframe tr:nth-child(even) {
+    background: #f8fafe;
+}
+
+.result-table tr:hover,
+.dataframe tr:hover {
+    background: #eef3f9;
+}
+
+/* ── Plot Images ── */
+.plot-container {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.02);
+}
+
+/* ── Error Messages ── */
+.error {
+    background: #fdeaea;
+    color: var(--color-accent-red);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    border-left: 4px solid var(--color-accent-red);
+    margin: 1rem 0;
+}
+
+/* ── Empty State (no question selected) ── */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-light);
+}
+
+.empty-state::before {
+    content: "📊";
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* ── Footer ── */
+footer {
+    background: var(--color-nav);
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+main {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    nav {
+        padding: 0.75rem 1rem;
+        gap: 1rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .questions-list {
+        flex-direction: column;
+    }
+
+    .btn + .btn {
+        margin-left: 0;
+        margin-top: 0.75rem;
+    }
+}

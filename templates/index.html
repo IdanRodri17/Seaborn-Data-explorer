@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+<!-- Step 2: Override the title block -->
+{% block title %}Home — Seaborn Explorer{% endblock %}
+
+<!-- Step 3: Fill in the content block -->
+{% block content %}
+<div class="dataset-info">
+    <!-- Show a welcome heading -->
+    <h1>Welcome to Seaborn Web Explorer</h1>
+
+
+    <p>Dataset: {{ dataset_name }}</p>
+    <p>Rows: {{ rows }}</p>
+    <p>Columns: {{ cols }}</p>
+</div>
+
+    <p>Columns:</p>
+    <ul class="columns-list">
+        {% for col in columns %}
+            <li>{{ col }}</li>
+        {% endfor %}
+    </ul>
+
+
+    <!-- Add navigation links/buttons to: -->
+    <!--   /questions  (Explore Questions)      -->
+    <!--   /data       (Get Data)               -->
+    <p>
+        <a href="/questions" class="btn">Explore Questions</a>
+        <a href="/data" class="btn">Get Data</a>
+    </p>
+
+{% endblock %}
