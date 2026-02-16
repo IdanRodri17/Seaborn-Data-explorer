@@ -8,7 +8,7 @@
 
    
     <form method="get" action="/data">
-
+            <input type="hidden" name="submitted" value="true">
 
             <label for="cols">Columns (comma-separated, leave empty for all):</label>
             <input type="text" id="cols" name="cols" value="{{ cols }}" placeholder="e.g. age,sex,survived">

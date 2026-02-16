@@ -1,14 +1,11 @@
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from services.data_service import DataService
-from services.ai_service import AIService
+from services.shared import data_service, ai_service
+
 
 router = APIRouter()
 templates = Jinja2Templates(directory="templates")
-
-data_service = DataService()
-ai_service = AIService(data_service)
 
 
 @router.get("/", response_class=HTMLResponse)
